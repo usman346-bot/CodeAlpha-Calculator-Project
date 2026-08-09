@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/* =========================================
+   BODY
+========================================= */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #141e30,
+        #243b55
+    );
+    padding: 20px;
+}
+/* =========================================
+   CALCULATOR
+========================================= */
+.calculator {
+    width: 100%;
+    max-width: 360px;
+    background: #111827;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.35);
+}
+/* =========================================
+   DISPLAY
+========================================= */
+.display {
+    width: 100%;
+    min-height: 130px;
+    background: #1f2937;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+/* =========================================
+   PREVIOUS DISPLAY
+========================================= */
+.previous-display {
+    width: 100%;
+    min-height: 25px;
+    color: #9ca3af;
+    font-size: 18px;
+    text-align: right;
+    margin-bottom: 5px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+/* =========================================
+   CURRENT DISPLAY
+========================================= */
+.current-display {
+    width: 100%;
+    color: white;
+    font-size: 42px;
+    font-weight: 500;
+    text-align: right;
+    /*
+        Keep very long numbers on one line.
+        The display can scroll horizontally.
+    */
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /*
+        Prevent the scrollbar from taking
+        unnecessary space.
+    */
+    scrollbar-width: none;
+    /*
+        Keep the number visually aligned
+        to the right.
+    */
+    direction: ltr;
+}
+/* Hide scrollbar on Chrome, Edge and Safari */
+.current-display::-webkit-scrollbar {
+    display: none;
+}
+/* =========================================
+   BUTTON GRID
+========================================= */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+/* =========================================
+   ALL BUTTONS
+========================================= */
+.button {
+    height: 65px;
+    border: none;
+    border-radius: 16px;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        background 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+/* =========================================
+   BUTTON PRESS EFFECT
+========================================= */
+.button:active {
+    transform: scale(0.93);
+}
+/* =========================================
+   NUMBER BUTTONS
+========================================= */
+.number {
+    background: #374151;
+    color: white;
+}
+.number:hover {
+    background: #4b5563;
+}
+/* =========================================
+   FUNCTION BUTTONS
+========================================= */
+.function {
+    background: #d1d5db;
+    color: #111827;
+}
+.function:hover {
+    background: #e5e7eb;
+}
+/* =========================================
+   OPERATOR BUTTONS
+========================================= */
+.operator {
+    background: #f59e0b;
+    color: white;
+}
+.operator:hover {
+    background: #fbbf24;
+}
+/* =========================================
+   EQUALS BUTTON
+========================================= */
+.equals {
+    background: #22c55e;
+    color: white;
+}
+.equals:hover {
+    background: #4ade80;
+}
+/* =========================================
+   ZERO BUTTON
+========================================= */
+.zero {
+    grid-column: span 2;
+}
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+@media (max-width: 400px) {
+    body {
+        padding: 10px;
+    }
+    .calculator {
+        max-width: 340px;
+        padding: 15px;
+        border-radius: 20px;
+    }
+    .display {
+        min-height: 120px;
+        padding: 15px;
+    }
+    .current-display {
+        font-size: 36px;
+    }
+    .previous-display {
+        font-size: 16px;
+    }
+    .buttons {
+        gap: 9px;
+    }
+    .button {
+        height: 58px;
+        border-radius: 14px;
+        font-size: 20px;
+    }
+}
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+@media (max-width: 320px) {
+    .calculator {
+        padding: 12px;
+    }
+    .button {
+        height: 52px;
+        font-size: 18px;
+    }
+    .current-display {
+        font-size: 32px;
+    }
+}
